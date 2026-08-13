@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "AI-Resume-Process",
+  "version": "1.4.0",
+  "description": "Save a cleaned Markdown copy of the current page (or your selection) and copy a prompt to your clipboard, ready to paste into the CLI-AI CLI.",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage",
+    "scripting",
+    "downloads",
+    "clipboardWrite"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Save this page as a job listing for CLI-AI"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ai-resume-process@ai-resume-process.local",
+      "strict_min_version": "121.0"
+    }
+  }
+}

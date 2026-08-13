@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Resume-Process — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>AI-Resume-Process</h1>
+    <p class="subtitle">
+      Click the toolbar button (or right-click a page) to save a cleaned Markdown
+      copy of the listing into a per-job subfolder of your downloads folder and copy
+      a prompt to your clipboard — then run CLI-AI from your downloads folder and
+      paste the prompt.
+    </p>
+
+    <label for="destinationFolder">Destination subfolder (inside your downloads folder)</label>
+    <input id="destinationFolder" type="text" placeholder="job-apps" spellcheck="false">
+    <p class="hint">
+      Each job is saved into its own subfolder here, named <code>company-role</code>.
+      Run <code>CLI-AI</code> from your downloads folder.
+    </p>
+
+    <label for="resumeFile">Résumé filename</label>
+    <input id="resumeFile" type="text" placeholder="resume.md" spellcheck="false">
+    <p class="hint">
+      Kept once in the destination folder; the prompt references it by its path
+      relative to your downloads folder.
+    </p>
+
+    <label for="extraSkills">Extra skills / abilities (not in your résumé)</label>
+    <textarea id="extraSkills" rows="6" placeholder="e.g. Led a data migration from a legacy CRM to Salesforce…"></textarea>
+    <p class="hint">
+      Saved as <code>skills.md</code> in the destination folder (referenced by its path
+      relative to your downloads folder).
+    </p>
+
+    <label for="extraStories">Stories / accomplishments</label>
+    <textarea id="extraStories" rows="8" placeholder="e.g. Migrated 40k customer records between two systems with zero downtime…"></textarea>
+    <p class="hint">
+      Saved as <code>stories.md</code> in the destination folder (referenced by its path
+      relative to your downloads folder);
+      CLI-AI will draw on these where they strengthen the letter.
+    </p>
+
+    <label for="outputBase">Cover letter output base name</label>
+    <input id="outputBase" type="text" placeholder="cover-letter" spellcheck="false">
+    <p class="hint">
+      Produces <code>cover-letter.md</code>, <code>cover-letter.txt</code>, and
+      <code>cover-letter.pdf</code>.
+    </p>
+
+    <label for="prompt">Prompt template</label>
+    <p class="hint">
+      Use <code>{job_file}</code>, <code>{job_dir}</code>, <code>{resume_file}</code>,
+      <code>{output_base}</code>, and <code>{extra_files}</code>.
+    </p>
+    <textarea id="prompt" rows="14" spellcheck="false"></textarea>
+
+    <div class="actions">
+      <button id="save" type="button">Save</button>
+      <button id="restore" type="button" class="secondary">Restore default prompt</button>
+      <span id="status" class="status" role="status"></span>
+    </div>
+  </main>
+
+  <script src="defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
